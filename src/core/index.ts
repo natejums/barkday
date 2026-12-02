@@ -28,6 +28,27 @@ export { baselineLifespan, estimateLifespan } from './lifespan'
 export { classifyLifeStage, lifeStageDefinition, stageBoundaries } from './lifeStage'
 export { buildRecommendations } from './recommendations'
 export { buildProductSuggestions } from './products'
+// The job quiz — entirely for fun, and firewalled from the evidence-based engine.
+export {
+  TRAITS,
+  TRAIT_BY_ID,
+  MAX_TRAITS,
+  traitLabel,
+  searchTraits,
+  resolveTrait,
+  GROUP_TRAITS,
+  BREED_TRAIT_OVERRIDES,
+  breedTraitIds,
+  traitAffinity,
+  suggestedTraitOrder,
+  JOBS,
+  JOB_BY_ID,
+  matchJobs,
+  pickJob,
+  composeJobReport,
+} from './jobs'
+export type { Trait, Job, JobMatch, JobVerdict, JobReport } from './jobs'
+
 export { composeDogReport } from './narrative'
 export type { DogReport, Voice } from './narrative'
 export { voiceFor } from './narrative'

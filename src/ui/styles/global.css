@@ -1748,3 +1748,303 @@ summary:focus-visible {
     background: #1c5cab;
   }
 }
+
+/* ------------------------------------------------------------- the job quiz */
+
+.job {
+  display: grid;
+  gap: 20px;
+}
+
+.job__question {
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+  max-width: 20ch;
+}
+
+/* The trait field: chips and a text input sharing one bordered box. */
+.traitfield {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 7px 9px;
+  background: var(--surface-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  cursor: text;
+}
+
+.traitfield:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-wash);
+}
+
+.traitfield__input {
+  flex: 1 1 140px;
+  min-width: 120px;
+  border: none;
+  outline: none;
+  background: none;
+  padding: 4px 2px;
+  font-size: 14px;
+}
+
+.traitchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 6px 4px 11px;
+  border-radius: 999px;
+  background: var(--accent-wash);
+  color: var(--accent-strong);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.traitchip--custom {
+  background: var(--surface-sunken);
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.traitchip__x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.08);
+  color: inherit;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.traitchip__x:hover {
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.traitsuggest {
+  margin: 6px 0 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow);
+  max-height: 230px;
+  overflow-y: auto;
+}
+
+.traitsuggest__option {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.traitsuggest__option[aria-selected='true'],
+.traitsuggest__option:hover {
+  background: var(--accent-wash);
+}
+
+.traitsuggest__blurb {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* The bubble board. */
+.bubbles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.bubble {
+  position: relative;
+  padding: 7px 13px;
+  font-size: 13px;
+  border-radius: 999px;
+  background: var(--surface-page);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.12s;
+}
+
+.bubble:hover:not(:disabled) {
+  border-color: var(--baseline);
+  transform: translateY(-1px);
+}
+
+.bubble[aria-pressed='true'] {
+  background: var(--accent-wash);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  font-weight: 500;
+}
+
+/* A quiet dot marks the traits this breed is known for. */
+.bubble[data-typical='true']::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.bubble:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* The big button. */
+.go {
+  margin-top: 18px;
+  width: 100%;
+  padding: 13px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #fff;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.go:hover:not(:disabled) {
+  background: var(--accent-strong);
+}
+
+.go:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Loading. */
+.job__loading {
+  text-align: center;
+  cursor: pointer;
+}
+
+.job__loadingline {
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.job__bar {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-sunken);
+  overflow: hidden;
+}
+
+.job__barfill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.08s linear;
+}
+
+/* The reveal, dissolving in. */
+.job__reveal {
+  text-align: center;
+  animation: jobDissolve 0.55s ease-out both;
+}
+
+@keyframes jobDissolve {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.job__art {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.mascot {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+}
+
+.job__eyebrow {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.job__title {
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin: 2px 0 4px;
+}
+
+.job__field {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.job__pitch {
+  margin-top: 10px;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+.job__body {
+  display: grid;
+  gap: 12px;
+  margin: 18px auto 0;
+  max-width: 62ch;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.job__runners {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--gridline);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Even spacing down the quiz, since links and bubbles break .field adjacency. */
+.job__quiz .field {
+  margin-top: 18px;
+}
+
+.job__quiz .card__subtitle {
+  margin-bottom: 4px;
+}

@@ -1,17 +1,23 @@
 import { useEffect, useState } from 'react'
 import { ClassicView } from './classic/ClassicView'
 import { DeepView } from './deep/DeepView'
+import { JobView } from './job/JobView'
 
 type Theme = 'system' | 'light' | 'dark'
-type Tab = 'classic' | 'deep'
+type Tab = 'classic' | 'deep' | 'job'
 
 const REPO_URL = 'https://github.com/natejums/barkday'
 
 /** The hashes that open the 2.0 tab. `#2.0` is the one we link to. */
 const DEEP_HASHES = new Set(['#2.0', '#2', '#v2', '#deep', '#/2.0'])
 
+/** The hashes that open the job quiz. */
+const JOB_HASHES = new Set(['#job', '#jobs', '#career'])
+
 function tabFromHash(hash: string): Tab {
-  return DEEP_HASHES.has(hash.toLowerCase()) ? 'deep' : 'classic'
+  const key = hash.toLowerCase()
+  if (JOB_HASHES.has(key)) return 'job'
+  return DEEP_HASHES.has(key) ? 'deep' : 'classic'
 }
 
 export function App() {
@@ -37,7 +43,7 @@ export function App() {
 
   function choose(next: Tab) {
     setTab(next)
-    const hash = next === 'deep' ? '#2.0' : ''
+    const hash = next === 'deep' ? '#2.0' : next === 'job' ? '#job' : ''
     if (typeof window !== 'undefined' && window.location.hash !== hash) {
       // Replace rather than push for the classic tab, so clearing the hash doesn't
       // leave a bare "#" in the address bar.
@@ -109,11 +115,27 @@ export function App() {
           2.0 · In depth
           <span className="tab__hint">A proactive, printable report</span>
         </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-job"
+          className="tab"
+          aria-selected={tab === 'job'}
+          aria-controls="panel-job"
+          onClick={() => choose('job')}
+        >
+          Dog job
+          <span className="tab__hint">Just for fun</span>
+        </button>
       </div>
 
       {tab === 'classic' ? (
         <div role="tabpanel" id="panel-classic" aria-labelledby="tab-classic">
           <ClassicView />
+        </div>
+      ) : tab === 'job' ? (
+        <div role="tabpanel" id="panel-job" aria-labelledby="tab-job">
+          <JobView />
         </div>
       ) : (
         <div role="tabpanel" id="panel-deep" aria-labelledby="tab-deep">

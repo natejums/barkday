@@ -2,6 +2,44 @@
 
 All notable changes to Barkday are recorded here. Dates are ISO 8601.
 
+## [2.1.0] — 2026-12-02
+
+A third tab, purely for fun, and firewalled from everything that makes a claim
+about a real dog.
+
+### Added
+
+- **A "Dog job" tab.** Reachable from the masthead or directly at `#job`.
+  It answers one question — *what job would your dog have in the human world?*
+  — from their breed (up to three, for a mix) and up to five personality
+  traits. Traits can be tapped as bubbles or typed; anything typed is matched
+  to the nearest trait we know, and kept verbatim if it matches nothing. The
+  bubbles reorder themselves so the traits typical of the chosen breed come
+  first.
+- **Fifteen jobs**, each with its own field, pitch, reasoning and day in the
+  life: Operations Manager, Detective, Head of Security, Startup Founder,
+  Executive Assistant, Camp Counsellor, Mattress Tester, Stand-Up Comedian,
+  Search & Rescue Lead, Night Watchman, Food Critic, Therapist, Demolition
+  Contractor, Librarian and Motivational Speaker. Every one is reachable —
+  there is a test that proves it.
+- **A drawn mascot for every result.** A flat, heavy-outline cartoon dog in
+  side profile, assembled from the breed — silhouette and muzzle length, ear
+  shape, coat colours, markings and tail — and dressed by the job, with its
+  own headgear, uniform and prop. 247 breeds times 15 jobs is far too many
+  pictures to draw, so the mascot is procedural: every combination renders,
+  and nothing is fetched at runtime.
+- **A written verdict**, composed locally in three paragraphs: the ruling and
+  why that job, the traits and breed that decided it, and what the working day
+  looks like. Two runners-up are listed underneath.
+
+### Notes
+
+- The job tab is a joke and says so. It shares the breed catalogue and nothing
+  else: no part of it feeds the age, lifespan or health models, and no part of
+  those models feeds it.
+- No network calls, no API keys, no generated content at runtime. The quiz is
+  deterministic — the same dog and the same traits always get the same job.
+
 ## [2.0.0] — 2026-10-18
 
 Barkday 2.0: a second, in-depth version of the calculator alongside the first,
