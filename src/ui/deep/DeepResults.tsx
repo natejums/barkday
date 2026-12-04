@@ -13,6 +13,7 @@ import { FactorWaterfall } from '../components/FactorWaterfall'
 import { BreedHealth, Warnings } from '../components/Guidance'
 import { HeroResult } from '../components/HeroResult'
 import { ModelComparison } from '../components/ModelComparison'
+import { ShareButton } from '../share/ShareButton'
 
 const EVIDENCE_LABEL: Record<Confidence, string> = {
   high: 'strong evidence',
@@ -141,9 +142,32 @@ function PlanCard({
             {report.completeness.total} questions answered · report {report.signature}
           </p>
         </div>
-        <button type="button" className="theme-toggle no-print" onClick={onPrint}>
-          Printable report
-        </button>
+        <div className="plan__actions no-print">
+          <ShareButton
+            label="Share"
+            filename="barkday-report.png"
+            url="https://natejums.github.io/barkday/#2.0"
+            card={{
+              eyebrow: `${name || 'My dog'} is about`,
+              headline: String(result.humanAge.years),
+              headlineNote: 'human years old',
+              subline: report.moves[0]?.title ?? `${result.lifeStage.label} — here's the plan.`,
+              accent: '#D8E7E3',
+              facts: [
+                { label: 'Life stage', value: result.lifeStage.label },
+                { label: 'Findings in report', value: String(report.insightCount) },
+                {
+                  label: 'Time likely ahead',
+                  value: result.remaining.years > 0 ? result.remaining.label : 'Bonus time',
+                },
+              ],
+            }}
+            text={`${name || 'My dog'} is about ${result.humanAge.years} in human years, with a ${report.insightCount}-point plan from Barkday 2.0:`}
+          />
+          <button type="button" className="theme-toggle" onClick={onPrint}>
+            Printable report
+          </button>
+        </div>
       </header>
 
       <div className="report__body">

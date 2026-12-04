@@ -310,9 +310,11 @@ interface Props {
   jobTitle: string
   /** Rendered pixel width. The drawing itself is resolution independent. */
   size?: number
+  /** Lets the share card lift this exact drawing off the page. */
+  svgRef?: React.Ref<SVGSVGElement>
 }
 
-export function DogMascot({ breed, jobId, jobTitle, size = 440 }: Props) {
+export function DogMascot({ breed, jobId, jobTitle, size = 440, svgRef }: Props) {
   const art = artFor(jobId)
   const { ear, muzzle, tail, coat, dark, light, marking } = featuresFor(breed)
   const hull = HULLS[muzzle]
@@ -327,6 +329,7 @@ export function DogMascot({ breed, jobId, jobTitle, size = 440 }: Props) {
 
   return (
     <svg
+      ref={svgRef}
       className="mascot"
       viewBox={`0 0 ${VIEWBOX.w} ${VIEWBOX.h}`}
       width={size}

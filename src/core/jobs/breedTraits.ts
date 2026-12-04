@@ -17,14 +17,14 @@ import { TRAITS } from './traits'
 
 /** Group-level reputations, used when a breed has no override of its own. */
 export const GROUP_TRAITS: Readonly<Record<string, readonly string[]>> = {
-  Herding: ['focused', 'bossy', 'tireless', 'eager-to-please'],
-  Hound: ['scent-driven', 'independent', 'vocal', 'patient'],
-  Sporting: ['eager-to-please', 'tireless', 'gentle', 'food-motivated'],
-  Terrier: ['bold', 'stubborn', 'chaotic', 'quick'],
-  Toy: ['velcro', 'vocal', 'dignified', 'dramatic'],
-  Working: ['vigilant', 'strong', 'brave', 'patient'],
-  'Non-Sporting': ['clownish', 'stubborn', 'dignified', 'sensitive'],
-  'Mixed & Designer': ['eager-to-please', 'clownish', 'gentle', 'nosey'],
+  Herding: ['focused', 'bossy', 'tireless', 'eager-to-please', 'smart'],
+  Hound: ['scent-driven', 'independent', 'vocal', 'patient', 'escape-artist'],
+  Sporting: ['eager-to-please', 'tireless', 'gentle', 'food-motivated', 'water-loving'],
+  Terrier: ['bold', 'stubborn', 'chaotic', 'quick', 'digger'],
+  Toy: ['velcro', 'vocal', 'dignified', 'dramatic', 'cuddly'],
+  Working: ['vigilant', 'strong', 'brave', 'patient', 'loyal'],
+  'Non-Sporting': ['clownish', 'stubborn', 'dignified', 'sensitive', 'friendly'],
+  'Mixed & Designer': ['eager-to-please', 'clownish', 'gentle', 'nosey', 'playful'],
 }
 
 const FALLBACK_TRAITS: readonly string[] = ['gentle', 'nosey', 'eager-to-please']

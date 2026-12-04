@@ -9,6 +9,12 @@ interface Props {
   label?: string
   /** Whether to show the 247-breeds helper line. Off for repeated mix rows. */
   showHelp?: boolean
+  /**
+   * Whether each option shows the breed's lifespan range. On for the
+   * calculators, off for the job quiz, where a life expectancy next to a
+   * joke about careers is just confusing.
+   */
+  showLifespan?: boolean
 }
 
 /**
@@ -19,7 +25,13 @@ interface Props {
  * transitive ones for a filtered list. Keyboard support is the part people
  * actually skip, so it is here — arrows to move, Enter to pick, Escape to close.
  */
-export function BreedCombobox({ value, onChange, label = 'Breed', showHelp = true }: Props) {
+export function BreedCombobox({
+  value,
+  onChange,
+  label = 'Breed',
+  showHelp = true,
+  showLifespan = true,
+}: Props) {
   const [query, setQuery] = useState(value)
   const [open, setOpen] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
@@ -175,9 +187,11 @@ export function BreedCombobox({ value, onChange, label = 'Breed', showHelp = tru
                   onClick={() => select(breed)}
                 >
                   <span>{breed.name}</span>
-                  <span className="combobox__meta">
-                    {breed.lifespanYears[0]}–{breed.lifespanYears[1]} yrs
-                  </span>
+                  {showLifespan ? (
+                    <span className="combobox__meta">
+                      {breed.lifespanYears[0]}–{breed.lifespanYears[1]} yrs
+                    </span>
+                  ) : null}
                 </li>
               ))
             )}
@@ -186,7 +200,9 @@ export function BreedCombobox({ value, onChange, label = 'Breed', showHelp = tru
       </div>
       {showHelp ? (
         <p className="field__help">
-          247 breeds, with population lifespan data for each. Common nicknames work too.
+          {showLifespan
+            ? '247 breeds, with population lifespan data for each. Common nicknames work too.'
+            : '247 breeds. Common nicknames work too.'}
         </p>
       ) : null}
     </div>

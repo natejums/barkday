@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   breedTraitIds,
   composeJobReport,
@@ -12,11 +12,13 @@ import {
 import { BreedCombobox } from '../components/BreedCombobox'
 import { DogMascot } from './DogMascot'
 import { TraitPicker } from './TraitPicker'
+import { ShareButton } from '../share/ShareButton'
 
 type Phase = 'idle' | 'loading' | 'reveal'
 
 const MAX_BREEDS = 3
-const LOADING_MS = 2200
+/** Long enough that the joke captions land, short enough to stay a joke. */
+const LOADING_MS = 6000
 
 /** The joke status lines, in order. The bar is honest; the captions are not. */
 const LOADING_LINES: readonly string[] = [
@@ -49,6 +51,7 @@ export function JobView() {
   const [phase, setPhase] = useState<Phase>('idle')
   const [progress, setProgress] = useState(0)
   const [result, setResult] = useState<Result | null>(null)
+  const mascotRef = useRef<SVGSVGElement>(null)
 
   const breeds = useMemo(
     () => breedNames.map((n) => (n.trim() ? findBreed(n) : undefined)).filter((b): b is Breed => !!b),
@@ -134,6 +137,7 @@ export function JobView() {
             key={index}
             label={breedNames.length > 1 ? `Breed ${index + 1}` : 'Breed'}
             showHelp={index === breedNames.length - 1}
+            showLifespan={false}
             value={value}
             onChange={(breedName) => updateBreed(index, breedName)}
           />
@@ -193,6 +197,7 @@ export function JobView() {
               jobId={result.verdict.winner.job.id}
               jobTitle={result.verdict.winner.job.title}
               size={440}
+              svgRef={mascotRef}
             />
           </div>
 
@@ -215,6 +220,24 @@ export function JobView() {
               {result.verdict.runnersUp.map((m) => m.job.title).join(' · ')}
             </p>
           ) : null}
+
+          <ShareButton
+            label="Share this"
+            artRef={mascotRef}
+            filename="barkday-dog-job.png"
+            url="https://natejums.github.io/barkday/#job"
+            card={{
+              eyebrow: `${result.name || 'My dog'} is a…`,
+              headline: result.verdict.winner.job.title,
+              subline: result.verdict.winner.job.pitch,
+              accent: '#F3E2C8',
+              facts: [
+                ...(result.breed ? [{ label: 'Breed', value: result.breed.name }] : []),
+                { label: 'Department', value: result.verdict.winner.job.field },
+              ],
+            }}
+            text={`${result.name || 'My dog'} would be a ${result.verdict.winner.job.title}. Find out what yours would do for a living:`}
+          />
         </section>
       ) : null}
     </div>

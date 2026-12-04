@@ -18,8 +18,15 @@ interface Props {
  * the nearest real trait, or is kept verbatim as a custom one. Or you can just
  * tap the bubbles, which reorder so the breed's typical traits come first.
  */
+/**
+ * How many bubbles show before "show all". The order puts breed-typical
+ * traits first, so the visible set is already the relevant one.
+ */
+const VISIBLE_BUBBLES = 24
+
 export function TraitPicker({ traits, customTraits, onChange, order, typical }: Props) {
   const [query, setQuery] = useState('')
+  const [showAll, setShowAll] = useState(false)
   const [open, setOpen] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -28,6 +35,16 @@ export function TraitPicker({ traits, customTraits, onChange, order, typical }: 
 
   const total = traits.length + customTraits.length
   const full = total >= MAX_TRAITS
+
+  // Keep selected traits on screen even when they sort past the fold, so a
+  // chip and its bubble never disagree.
+  const shown = useMemo(() => {
+    if (showAll) return order
+    const head = order.slice(0, VISIBLE_BUBBLES)
+    const picked = order.filter((id) => traits.includes(id) && !head.includes(id))
+    return [...head, ...picked]
+  }, [order, showAll, traits])
+  const hidden = order.length - shown.length
 
   const suggestions = useMemo(
     () => searchTraits(query, 6).filter((t) => !traits.includes(t.id)),
@@ -175,7 +192,7 @@ export function TraitPicker({ traits, customTraits, onChange, order, typical }: 
       ) : null}
 
       <div className="bubbles" role="group" aria-labelledby={labelId}>
-        {order.map((id) => {
+        {shown.map((id) => {
           const trait = TRAIT_BY_ID[id]
           if (!trait) return null
           const selected = traits.includes(id)
@@ -197,6 +214,17 @@ export function TraitPicker({ traits, customTraits, onChange, order, typical }: 
           )
         })}
       </div>
+
+      {hidden > 0 ? (
+        <button type="button" className="link-button" onClick={() => setShowAll(true)}>
+          Show {hidden} more {hidden === 1 ? 'trait' : 'traits'}
+        </button>
+      ) : null}
+      {showAll && order.length > VISIBLE_BUBBLES ? (
+        <button type="button" className="link-button" onClick={() => setShowAll(false)}>
+          Show fewer
+        </button>
+      ) : null}
     </div>
   )
 }

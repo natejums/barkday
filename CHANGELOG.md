@@ -2,6 +2,38 @@
 
 All notable changes to Barkday are recorded here. Dates are ISO 8601.
 
+## [2.2.0] — 2026-12-04
+
+### Added
+
+- **A share button on every report.** Classic, 2.0 and Dog job each build a
+  1080x1920 card and hand it to the system share sheet, so Instagram, TikTok,
+  Facebook, WhatsApp and the rest receive a real image file and can post it
+  straight to a story or a reel. 9:16 is the frame every one of them wants,
+  and it still crops politely into a feed post. The job card bakes in the
+  dog's own illustration. Where a browser cannot share files — most desktops —
+  the card downloads and the link goes to the clipboard instead.
+- **Thirty-seven more personality traits**, taking the vocabulary from 26 to
+  63: loyal, playful, anxious, friendly, smart, grumpy, cuddly, chewer, escape
+  artist, water-loving, digger, polite, jealous, observant, graceful, clumsy,
+  stoic, territorial, mischievous, optimistic, shy, competitive, routine-bound,
+  hoarder, picky, snorer, slobbery, tidy, forgiving, impatient, charming,
+  resourceful, sunbather, early riser, night owl, climber and people-watcher.
+  Each carries synonyms, so "houdini" finds Escape artist and "counter surfer"
+  finds Climber. They are wired into the jobs as bonus traits and into the
+  breed groups, so they change answers rather than just filling the board.
+- **A collapsed bubble board.** Sixty-three bubbles is a wall, so the quiz
+  shows the twenty-four most relevant — breed-typical first — behind a "show
+  more".
+
+### Changed
+
+- **The job quiz no longer shows lifespan ranges** in its breed picker. A life
+  expectancy sitting next to a joke about careers was just confusing, and the
+  tab has nothing to do with the health models.
+- **The job loading bar now takes six seconds** rather than two, so the joke
+  captions have time to land. Skip is still one click.
+
 ## [2.1.1] — 2026-12-04
 
 ### Changed

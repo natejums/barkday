@@ -5,6 +5,7 @@ import { DogForm } from '../components/DogForm'
 import { DogReport } from '../components/DogReport'
 import { FactorWaterfall } from '../components/FactorWaterfall'
 import { BreedHealth, CareGuidance, HelpfulGear, Recommendations, Warnings } from '../components/Guidance'
+import { ShareButton } from '../share/ShareButton'
 import { HeroResult } from '../components/HeroResult'
 import { ModelComparison } from '../components/ModelComparison'
 
@@ -48,6 +49,26 @@ export function ClassicView() {
         ) : (
           <>
             <HeroResult result={result} />
+
+            <ShareButton
+              filename="barkday-age.png"
+              card={{
+                eyebrow: `${result.profile.name?.trim() || 'My dog'} is about`,
+                headline: String(result.humanAge.years),
+                headlineNote: 'human years old',
+                subline: `${result.lifeStage.label} · most likely between ${result.humanAge.rangeYears[0]} and ${result.humanAge.rangeYears[1]} human years.`,
+                accent: '#CFE1F6',
+                facts: [
+                  { label: 'Life stage', value: result.lifeStage.label },
+                  { label: 'Expected lifespan', value: `${result.lifespan.expectedYears} yrs` },
+                  {
+                    label: 'Time likely ahead',
+                    value: result.remaining.years > 0 ? result.remaining.label : 'Bonus time',
+                  },
+                ],
+              }}
+              text={`${result.profile.name?.trim() || 'My dog'} is about ${result.humanAge.years} in human years. Work out your dog's real age:`}
+            />
 
             <DogReport result={result} />
 

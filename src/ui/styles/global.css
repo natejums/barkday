@@ -2048,3 +2048,80 @@ summary:focus-visible {
 .job__quiz .card__subtitle {
   margin-bottom: 4px;
 }
+
+/* ---------------------------------------------------------------- *
+ * Share
+ * ---------------------------------------------------------------- */
+
+.share {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.share__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  transition: filter 120ms ease, transform 120ms ease;
+}
+
+.share__button:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+.share__button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.share__button:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.share__status {
+  min-height: 1.2em;
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.share__status:empty {
+  min-height: 0;
+}
+
+/* The 2.0 header carries both share and print. */
+.plan__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.plan__actions .share {
+  margin-top: 0;
+  align-items: flex-start;
+}
+
+.plan__actions .share__status {
+  text-align: left;
+}
+
+@media print {
+  .share {
+    display: none;
+  }
+}
