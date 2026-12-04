@@ -2,6 +2,24 @@
 
 All notable changes to Barkday are recorded here. Dates are ISO 8601.
 
+## [2.1.1] — 2026-12-04
+
+### Changed
+
+- **Redrew the job mascot.** The dog is no longer assembled from circles and
+  ellipses. It is a side-profile cartoon with a hand-tuned silhouette, a
+  forechest break so the neck reads short, filled tufted tails instead of
+  stroked tubes, and the interior line work — shoulder, haunch, cheek, toes —
+  that separates a drawing from a flat shape. Coats are richer, every picture
+  has a floor band and a contact shadow so the dog stands on something, and
+  each job gets a faint scene behind it: brickwork and a spotlight for the
+  comedian, mountains for search and rescue, shelves for the librarian, a moon
+  for the night shift.
+- **Headgear now sits between the two ears** rather than over both, so a cap
+  no longer swallows the near ear, and brimmed hats were lifted clear of the
+  brow.
+- **Props are larger** and better placed against the dog.
+
 ## [2.1.0] — 2026-12-02
 
 A third tab, purely for fun, and firewalled from everything that makes a claim
