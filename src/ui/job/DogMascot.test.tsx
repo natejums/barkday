@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import { BREEDS, findBreed } from '../../core'
-import { DogMascot, featuresFor } from './DogMascot'
+import { BREEDS, findBreed, JOBS } from '../../core'
+import { DogMascot, featuresFor, poseFor } from './DogMascot'
 import { JOB_ART } from './jobArt'
 
 const HEX = /^#[0-9A-Fa-f]{6}$/
@@ -47,6 +47,31 @@ describe('mascot features', () => {
     const a = featuresFor(findBreed('Löwchen'))
     const b = featuresFor(findBreed('Löwchen'))
     expect(a).toEqual(b)
+  })
+})
+
+describe('poses', () => {
+  it('gives every job a pose we can draw', () => {
+    for (const job of JOBS) {
+      expect(['stand', 'sit'], job.id).toContain(poseFor(job.id))
+    }
+  })
+
+  it('does not draw fifty identical dogs', () => {
+    const sitting = JOBS.filter((j) => poseFor(j.id) === 'sit').length
+    expect(sitting).toBeGreaterThan(5)
+    expect(sitting).toBeLessThan(JOBS.length - 5)
+  })
+
+  it('sits the desk jobs and stands the physical ones', () => {
+    expect(poseFor('librarian')).toBe('sit')
+    expect(poseFor('therapist')).toBe('sit')
+    expect(poseFor('demolition-contractor')).toBe('stand')
+    expect(poseFor('sprinter')).toBe('stand')
+  })
+
+  it('falls back to standing for a job it has never heard of', () => {
+    expect(poseFor('not-a-job')).toBe('stand')
   })
 })
 

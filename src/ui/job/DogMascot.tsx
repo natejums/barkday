@@ -37,36 +37,201 @@ type Marking = 'saddle' | 'solid' | 'spots'
  * break that stops the throat reading as one long diagonal.
  * ------------------------------------------------------------------ */
 
-const HULLS: Readonly<Record<MuzzleType, string>> = {
+/**
+ * The silhouette splits into a head and a body. The head varies by muzzle
+ * length, the body by pose, and both meet at the same two points — so three
+ * muzzles times two poses needs five pieces rather than six whole outlines,
+ * and a new pose never has to redraw a face.
+ */
+const HEAD_TOP: Readonly<Record<MuzzleType, string>> = {
   medium:
     'M58 96 C58 84 68 79 82 79 C90 79 95 78 100 76 ' +
-    'C104 58 116 44 136 40 C160 36 180 48 186 68 ' +
-    'C191 86 195 100 204 112 C212 121 228 117 248 115 ' +
-    'C280 112 310 121 326 138 C338 151 342 167 338 185 ' +
-    'C335 197 326 203 314 205 C290 209 250 209 222 205 ' +
-    'C206 203 190 197 181 185 C172 177 167 167 169 157 ' +
-    'C171 148 166 141 156 138 C150 136 146 136 140 135 ' +
-    'C124 133 108 134 98 131 C86 128 78 123 72 117 ' +
-    'C63 110 57 102 58 96 Z',
+    'C104 58 116 44 136 40 C160 36 180 48 186 68 C191 86 195 100 204 112',
   long:
     'M44 98 C44 86 54 81 70 81 C80 81 88 80 96 77 ' +
-    'C101 58 114 44 134 40 C158 36 178 48 185 68 ' +
-    'C190 86 194 100 203 112 C211 121 227 117 247 115 ' +
-    'C279 112 309 121 325 138 C337 151 341 167 337 185 ' +
-    'C334 197 325 203 313 205 C289 209 249 209 221 205 ' +
-    'C205 203 189 197 180 185 C171 177 166 167 168 157 ' +
-    'C170 148 165 141 155 138 C149 136 143 136 136 135 ' +
-    'C118 133 98 135 86 132 C72 129 60 124 52 118 ' +
-    'C44 111 42 104 44 98 Z',
+    'C101 58 114 44 134 40 C158 36 178 48 185 68 C190 86 194 100 203 112',
   short:
     'M86 94 C86 84 92 78 104 77 ' +
-    'C108 58 119 44 138 40 C162 36 181 48 187 68 ' +
-    'C192 86 196 100 204 112 C212 121 228 117 248 115 ' +
-    'C280 112 310 121 326 138 C338 151 342 167 338 185 ' +
-    'C335 197 326 203 314 205 C290 209 250 209 222 205 ' +
-    'C206 203 190 197 181 185 C172 177 167 167 169 157 ' +
+    'C108 58 119 44 138 40 C162 36 181 48 187 68 C192 86 196 100 204 112',
+}
+
+const HEAD_BOTTOM: Readonly<Record<MuzzleType, string>> = {
+  medium:
+    'C171 148 166 141 156 138 C150 136 146 136 140 135 ' +
+    'C124 133 108 134 98 131 C86 128 78 123 72 117 C63 110 57 102 58 96 Z',
+  long:
+    'C170 148 165 141 155 138 C149 136 143 136 136 135 ' +
+    'C118 133 98 135 86 132 C72 129 60 124 52 118 C44 111 42 104 44 98 Z',
+  short:
     'C171 148 166 141 156 138 C150 136 146 136 140 134 ' +
     'C126 132 112 130 102 126 C92 121 86 108 86 94 Z',
+}
+
+type PoseId = 'stand' | 'sit'
+
+interface Pose {
+  /** Torso outline, from the withers round to the throat. */
+  body: string
+  saddle: string
+  belly: string
+  shadow: string
+  highlight: string
+  spots: readonly { cx: number; cy: number; rx: number; ry: number }[]
+  farLegs: readonly string[]
+  nearLegs: readonly string[]
+  /** Drawn in coat colour over the near legs — a seated haunch and foot. */
+  seatedFoot?: string
+  tails: Readonly<Record<TailType, string>>
+  /** Ink line work: cheek, toes. */
+  lines: readonly string[]
+  /** Lines that cross a dark marking, so they are drawn in coat colour. */
+  coatLines: readonly string[]
+}
+
+const POSES: Readonly<Record<PoseId, Pose>> = {
+  stand: {
+    body:
+      'C212 121 228 117 248 115 C280 112 310 121 326 138 ' +
+      'C338 151 342 167 338 185 C335 197 326 203 314 205 ' +
+      'C290 209 250 209 222 205 C206 203 190 197 181 185 ' +
+      'C172 177 167 167 169 157',
+    saddle:
+      'M202 108 C232 108 274 112 300 126 C326 140 338 162 334 184 ' +
+      'C331 198 316 206 298 210 C274 215 248 213 230 209 ' +
+      'C226 176 212 134 202 108 Z',
+    belly: 'M162 152 C176 174 198 190 226 198 C246 203 270 205 292 206 L292 220 L156 220 Z',
+    shadow: 'M150 146 C158 170 176 190 202 201 C242 218 300 220 346 206 L346 244 L140 244 Z',
+    highlight:
+      'M102 62 C128 40 168 42 189 68 C197 83 201 97 207 109 ' +
+      'C242 103 298 113 330 138 C302 125 262 119 228 123 ' +
+      'C206 125 194 119 186 105 C178 89 169 70 151 61 C136 53 117 55 102 62 Z',
+    spots: [
+      { cx: 252, cy: 142, rx: 34, ry: 28 },
+      { cx: 314, cy: 178, rx: 26, ry: 22 },
+      { cx: 198, cy: 122, rx: 18, ry: 16 },
+      { cx: 146, cy: 58, rx: 22, ry: 18 },
+    ],
+    farLegs: [
+      'M178 174 C192 172 199 184 197 202 C195 224 193 246 193 256 C193 262 195 264 200 265 C205 266 207 269 207 273 C207 278 203 280 196 280 L177 280 C170 280 167 278 167 273 C167 269 169 266 173 265 C177 264 179 262 179 256 C179 242 176 220 174 202 C172 184 173 176 178 174 Z',
+      'M274 160 C294 166 302 190 296 212 C292 228 288 242 288 252 C288 259 290 262 294 263 C298 264 300 267 300 271 C300 276 296 278 289 278 L272 278 C265 278 262 276 262 271 C262 267 264 264 268 263 C272 262 274 259 274 252 C274 240 276 226 280 212 C284 196 282 178 270 168 Z',
+    ],
+    nearLegs: [
+      'M198 178 C214 176 222 188 220 206 C218 230 215 252 215 262 C215 268 217 270 222 271 C227 272 229 275 229 279 C229 284 225 286 218 286 L198 286 C191 286 188 284 188 279 C188 275 190 272 194 271 C198 270 200 268 200 262 C200 248 197 226 195 206 C193 188 193 180 198 178 Z',
+      'M294 166 C316 172 324 196 318 218 C314 234 310 248 310 258 C310 265 312 268 316 269 C320 270 322 273 322 277 C322 282 318 284 311 284 L293 284 C286 284 283 282 283 277 C283 273 285 270 289 269 C293 268 295 265 295 258 C295 246 297 232 301 218 C305 202 303 184 290 174 Z',
+    ],
+    tails: {
+      plume:
+        'M328 148 C350 146 368 164 371 190 C374 214 364 236 350 250 ' +
+        'C345 243 344 236 347 229 C341 237 333 241 326 239 ' +
+        'C332 232 334 225 331 219 C339 209 344 196 342 182 C340 167 334 156 324 152 Z',
+      straight:
+        'M330 152 C352 158 370 176 378 200 C382 212 382 222 379 230 ' +
+        'C373 228 369 224 367 218 C364 226 359 230 353 230 ' +
+        'C356 223 356 217 353 212 C348 196 340 180 324 170 Z',
+      curl:
+        'M328 150 C352 138 376 150 376 172 C376 192 358 202 344 194 ' +
+        'C349 188 350 182 347 177 C354 174 356 168 353 163 C346 156 336 154 326 156 Z',
+      stub:
+        'M328 152 C344 144 356 148 358 160 C359 170 352 176 344 174 ' +
+        'C347 169 347 164 344 161 C340 157 334 155 328 157 Z',
+    },
+    lines: ['M210 278 L210 286', 'M187 272 L187 279', 'M304 276 L304 284', 'M281 270 L281 277'],
+    coatLines: ['M302 138 C318 154 324 174 316 194'],
+  },
+
+  sit: {
+    body:
+      'C214 120 232 118 252 124 C288 134 314 160 324 192 ' +
+      'C332 218 332 246 320 264 C311 277 292 282 274 276 ' +
+      'C260 271 252 259 246 244 C238 226 228 210 214 200 ' +
+      'C203 192 190 190 181 183 C172 175 167 166 169 157',
+    saddle:
+      'M208 112 C246 120 290 142 310 176 C326 204 330 234 322 254 ' +
+      'C308 236 292 206 274 182 C254 154 230 130 208 112 Z',
+    belly: 'M162 152 C176 174 196 192 216 204 C232 214 244 232 250 248 L250 266 L156 266 Z',
+    shadow: 'M150 146 C158 170 176 190 202 201 C236 220 262 244 272 272 L140 272 Z',
+    highlight:
+      'M102 62 C128 40 168 42 189 68 C197 83 201 97 207 109 ' +
+      'C244 110 292 136 312 170 C288 142 252 124 226 124 ' +
+      'C206 124 194 119 186 105 C178 89 169 70 151 61 C136 53 117 55 102 62 Z',
+    spots: [
+      { cx: 268, cy: 180, rx: 32, ry: 28 },
+      { cx: 300, cy: 240, rx: 24, ry: 22 },
+      { cx: 206, cy: 130, rx: 18, ry: 16 },
+      { cx: 146, cy: 58, rx: 22, ry: 18 },
+    ],
+    farLegs: [
+      'M178 174 C192 172 199 184 197 202 C195 224 193 246 193 256 C193 262 195 264 200 265 C205 266 207 269 207 273 C207 278 203 280 196 280 L177 280 C170 280 167 278 167 273 C167 269 169 266 173 265 C177 264 179 262 179 256 C179 242 176 220 174 202 C172 184 173 176 178 174 Z',
+    ],
+    nearLegs: [
+      'M198 178 C214 176 222 188 220 206 C218 230 215 252 215 262 C215 268 217 270 222 271 C227 272 229 275 229 279 C229 284 225 286 218 286 L198 286 C191 286 188 284 188 279 C188 275 190 272 194 271 C198 270 200 268 200 262 C200 248 197 226 195 206 C193 188 193 180 198 178 Z',
+    ],
+    seatedFoot:
+      'M246 252 C262 250 282 256 292 266 C298 272 296 280 286 282 L252 282 C244 282 240 278 240 272 C240 264 242 256 246 252 Z',
+    tails: {
+      plume:
+        'M322 236 C348 236 366 254 366 274 C366 288 356 296 344 294 ' +
+        'C348 288 348 282 345 278 C338 284 330 285 324 282 ' +
+        'C329 276 330 270 327 265 C330 256 330 246 322 240 Z',
+      straight:
+        'M322 240 C348 248 364 266 368 286 C362 288 356 286 352 282 ' +
+        'C350 288 344 292 338 290 C342 284 342 278 339 274 C336 262 330 250 318 244 Z',
+      curl:
+        'M320 232 C346 220 368 232 368 252 C368 270 352 280 338 272 ' +
+        'C343 266 344 260 341 255 C348 252 350 246 347 241 C340 234 330 232 320 238 Z',
+      stub:
+        'M320 240 C336 232 348 236 350 248 C351 258 344 264 336 262 ' +
+        'C339 257 339 252 336 249 C332 245 326 243 320 245 Z',
+    },
+    lines: [
+      'M210 278 L210 286',
+      'M187 272 L187 279',
+      'M262 266 L262 282',
+      'M278 268 L278 282',
+    ],
+    coatLines: ['M276 166 C300 186 310 220 300 250'],
+  },
+}
+
+/**
+ * Which jobs sit and which stand.
+ *
+ * Fifty identical standing dogs read as one drawing recoloured fifty times.
+ * Desk work, watch-keeping and anything done indoors sits; physical and
+ * outdoor work stays on its feet. The head is in the same place either way,
+ * so headgear and faces need no per-pose adjustment.
+ */
+const SITTING_JOBS: ReadonlySet<string> = new Set([
+  'head-of-security',
+  'detective',
+  'executive-assistant',
+  'mattress-tester',
+  'night-watchman',
+  'food-critic',
+  'therapist',
+  'librarian',
+  'journalist',
+  'archivist',
+  'sommelier',
+  'air-traffic-controller',
+  'safety-inspector',
+  'massage-therapist',
+  'mediator',
+  'professor',
+  'barista',
+  'sleep-researcher',
+  'antiques-dealer',
+  'professional-organiser',
+  'yoga-instructor',
+  'weather-forecaster',
+  'content-creator',
+  'train-conductor',
+  'estate-agent',
+  'locksmith',
+])
+
+export function poseFor(jobId: string): PoseId {
+  return SITTING_JOBS.has(jobId) ? 'sit' : 'stand'
 }
 
 interface FaceSpec {
@@ -233,26 +398,6 @@ export function featuresFor(breed: Breed | undefined): Features {
  * Parts
  * ------------------------------------------------------------------ */
 
-/** Tails are filled shapes with fur tufts, not stroked tubes. */
-const TAILS: Readonly<Record<TailType, string>> = {
-  plume:
-    'M328 148 C350 146 368 164 371 190 C374 214 364 236 350 250 ' +
-    'C345 243 344 236 347 229 C341 237 333 241 326 239 ' +
-    'C332 232 334 225 331 219 C339 209 344 196 342 182 ' +
-    'C340 167 334 156 324 152 Z',
-  straight:
-    'M330 152 C352 158 370 176 378 200 C382 212 382 222 379 230 ' +
-    'C373 228 369 224 367 218 C364 226 359 230 353 230 ' +
-    'C356 223 356 217 353 212 C348 196 340 180 324 170 Z',
-  curl:
-    'M328 150 C352 138 376 150 376 172 C376 192 358 202 344 194 ' +
-    'C349 188 350 182 347 177 C354 174 356 168 353 163 ' +
-    'C346 156 336 154 326 156 Z',
-  stub:
-    'M328 152 C344 144 356 148 358 160 C359 170 352 176 344 174 ' +
-    'C347 169 347 164 344 161 C340 157 334 155 328 157 Z',
-}
-
 const EAR_SHAPES: Readonly<Record<EarType, { far: string; near: string; inner?: string }>> = {
   prick: {
     far: 'M160 48 C164 30 172 16 182 10 C191 24 193 44 189 64 Z',
@@ -317,7 +462,8 @@ interface Props {
 export function DogMascot({ breed, jobId, jobTitle, size = 440, svgRef }: Props) {
   const art = artFor(jobId)
   const { ear, muzzle, tail, coat, dark, light, marking } = featuresFor(breed)
-  const hull = HULLS[muzzle]
+  const pose = POSES[poseFor(jobId)]
+  const hull = `${HEAD_TOP[muzzle]} ${pose.body} ${HEAD_BOTTOM[muzzle]}`
   const face = FACE[muzzle]
   const uid = useId()
   const clipId = `${uid}-hull`
@@ -359,63 +505,63 @@ export function DogMascot({ breed, jobId, jobTitle, size = 440, svgRef }: Props)
         <ellipse cx="252" cy="286" rx="116" ry="12" fill={INK} opacity="0.14" />
 
         <g strokeLinejoin="round" strokeLinecap="round">
-          <path d={TAILS[tail]} fill={dark} stroke={INK} strokeWidth="5" />
+          <path d={pose.tails[tail]} fill={dark} stroke={INK} strokeWidth="5" />
 
           {/* Far legs sit behind the body in a darker shade so the near pair reads. */}
           <g fill={dark} stroke={INK} strokeWidth="5">
-            <path d="M178 174 C192 172 199 184 197 202 C195 224 193 246 193 256 C193 262 195 264 200 265 C205 266 207 269 207 273 C207 278 203 280 196 280 L177 280 C170 280 167 278 167 273 C167 269 169 266 173 265 C177 264 179 262 179 256 C179 242 176 220 174 202 C172 184 173 176 178 174 Z" />
-            <path d="M274 160 C294 166 302 190 296 212 C292 228 288 242 288 252 C288 259 290 262 294 263 C298 264 300 267 300 271 C300 276 296 278 289 278 L272 278 C265 278 262 276 262 271 C262 267 264 264 268 263 C272 262 274 259 274 252 C274 240 276 226 280 212 C284 196 282 178 270 168 Z" />
+            {pose.farLegs.map((d) => (
+              <path key={d} d={d} />
+            ))}
           </g>
 
           <path d={hull} fill={coat} />
 
           {/* Markings, clipped so they can never spill past the silhouette. */}
           <g clipPath={`url(#${clipId})`}>
-            {marking === 'saddle' && (
-              <path
-                d="M202 108 C232 108 274 112 300 126 C326 140 338 162 334 184 C331 198 316 206 298 210 C274 215 248 213 230 209 C226 176 212 134 202 108 Z"
-                fill={dark}
-              />
-            )}
+            {marking === 'saddle' && <path d={pose.saddle} fill={dark} />}
             {marking === 'spots' && (
               <g fill={dark}>
-                <ellipse cx="252" cy="142" rx="34" ry="28" />
-                <ellipse cx="314" cy="178" rx="26" ry="22" />
-                <ellipse cx="198" cy="122" rx="18" ry="16" />
-                <ellipse cx="146" cy="58" rx="22" ry="18" />
+                {pose.spots.map((spot) => (
+                  <ellipse key={`${spot.cx}-${spot.cy}`} {...spot} />
+                ))}
               </g>
             )}
-            <path
-              d="M162 152 C176 174 198 190 226 198 C246 203 270 205 292 206 L292 220 L156 220 Z"
-              fill={light}
-            />
+            <path d={pose.belly} fill={light} />
+            {/* Form. Flat fills alone read as a sticker; a shadow under the jaw,
+                chest and belly plus a highlight along the spine gives the dog a
+                light direction and makes it look rounded. */}
+            <path d={pose.shadow} fill={INK} opacity="0.1" />
+            <path d={pose.highlight} fill="#FFFFFF" opacity="0.17" />
             {art.body}
           </g>
 
           <path d={hull} fill="none" stroke={INK} strokeWidth="5.5" />
 
+          {/* A seated dog shows a folded hind foot rather than a back leg. */}
+          {pose.seatedFoot && (
+            <path d={pose.seatedFoot} fill={coat} stroke={INK} strokeWidth="5" />
+          )}
+
           {/* Near legs, drawn over the body the way the outline style wants. */}
           <g fill={coat} stroke={INK} strokeWidth="5">
-            <path d="M198 178 C214 176 222 188 220 206 C218 230 215 252 215 262 C215 268 217 270 222 271 C227 272 229 275 229 279 C229 284 225 286 218 286 L198 286 C191 286 188 284 188 279 C188 275 190 272 194 271 C198 270 200 268 200 262 C200 248 197 226 195 206 C193 188 193 180 198 178 Z" />
-            <path d="M294 166 C316 172 324 196 318 218 C314 234 310 248 310 258 C310 265 312 268 316 269 C320 270 322 273 322 277 C322 282 318 284 311 284 L293 284 C286 284 283 282 283 277 C283 273 285 270 289 269 C293 268 295 265 295 258 C295 246 297 232 301 218 C305 202 303 184 290 174 Z" />
+            {pose.nearLegs.map((d) => (
+              <path key={d} d={d} />
+            ))}
           </g>
 
           {/* Interior line work: what separates a drawing from a silhouette. */}
           <g fill="none" stroke={INK} strokeWidth="4">
             <path d={face.cheek} />
-            <path d="M210 278 L210 286" />
-            <path d="M187 272 L187 279" />
-            <path d="M304 276 L304 284" />
-            <path d="M281 270 L281 277" />
+            {pose.lines.map((d) => (
+              <path key={d} d={d} />
+            ))}
           </g>
           {/* ...and in coat colour where the line crosses a dark marking. */}
-          <path
-            d="M302 138 C318 154 324 174 316 194"
-            fill="none"
-            stroke={coat}
-            strokeWidth="4.5"
-            opacity="0.85"
-          />
+          <g fill="none" stroke={coat} strokeWidth="4.5" opacity="0.85">
+            {pose.coatLines.map((d) => (
+              <path key={d} d={d} />
+            ))}
+          </g>
 
           <Ear type={ear} part="far" coat={coat} dark={dark} />
 

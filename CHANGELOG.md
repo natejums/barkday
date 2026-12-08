@@ -2,6 +2,24 @@
 
 All notable changes to Barkday are recorded here. Dates are ISO 8601.
 
+## [2.3.1] — 2026-12-08
+
+### Changed
+
+- **The dogs now sit down.** Fifty identical standing dogs read as one drawing
+  recoloured fifty times, however good the linework was. The silhouette has
+  been split into a head and a body so a pose swaps only the body: desk work,
+  watch-keeping and anything done indoors now sits, with a folded hind foot
+  and the tail curled at the rump, while physical and outdoor work stays on
+  its feet. The head stays in the same place either way, so headgear and faces
+  need no per-pose adjustment.
+- **Shading.** Flat fills alone read as a sticker. Every pose now carries a
+  shadow under the jaw, chest and belly and a highlight along the spine, which
+  gives the drawing a light direction and makes the dog look rounded rather
+  than cut out.
+- The vest was reshaped to sit correctly on both poses, since it is clipped to
+  the silhouette and one generous shape covers both.
+
 ## [2.3.0] — 2026-12-08
 
 ### Added
