@@ -6,7 +6,7 @@ It works out what your dog's age actually means — using their size, their bree
 
 - **Classic** gives you the number, the honest range around it, and the reasons. Five questions by default, more if you want them.
 - **[2.0 · In depth](https://natejums.github.io/barkday/#2.0)** asks forty, about where your dog came from, what and how they eat and drink, how they spend their days, who they live with and what you've noticed lately — and turns the answers into a proactive, research-backed, **printable** report that is specific to your dog. Same engine underneath; far more on top.
-- **[Dog job](https://natejums.github.io/barkday/#job)** is the joke tab: pick a breed (or a mix) and up to five personality traits from a list of 63, and it tells you — with a drawn cartoon of your breed in uniform — what your dog would do for a living, and why. Entirely for fun, and deliberately walled off from everything that makes a claim about a real dog.
+- **[Dog job](https://natejums.github.io/barkday/#job)** is the joke tab: pick a breed (or a mix) and up to five personality traits from a list of 63, and it picks one of fifty jobs and tells you — with a drawn cartoon of your breed in uniform — what your dog would do for a living, and why. Entirely for fun, and deliberately walled off from everything that makes a claim about a real dog.
 
 Every report has a **Share** button that builds a 9:16 card and hands it to your phone's share sheet, ready to post as an Instagram story, a TikTok, or anywhere else.
 

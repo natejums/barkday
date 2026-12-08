@@ -2,6 +2,34 @@
 
 All notable changes to Barkday are recorded here. Dates are ISO 8601.
 
+## [2.3.0] — 2026-12-08
+
+### Added
+
+- **Thirty-five more jobs, taking the catalogue to fifty.** Lifeguard,
+  Archaeologist, Locksmith, Baker, Nightclub DJ, High-Rise Window Cleaner,
+  Investigative Journalist, Head of Sales, Structural Engineer, Olympic
+  Sprinter, Train Conductor, Kindergarten Teacher, Archivist, Sommelier,
+  Close Protection Officer, Door Supervisor, Air Traffic Controller, Estate
+  Agent, Chief Mischief Officer, Health & Safety Inspector, Massage
+  Therapist, Toy Tester, House Painter, Mediator, Courier, Professor
+  Emeritus, Head Barista, Landscape Gardener, Mountain Guide, Sleep
+  Researcher, Antiques Dealer, Professional Organiser, Yoga Instructor,
+  Weather Forecaster and Content Creator.
+- Each is written against the trait vocabulary added in 2.2.0, so the thirty-
+  seven newer traits now decide roles of their own rather than only nudging
+  the original fifteen — a Houdini gets Locksmith, a snorer gets Sleep
+  Researcher, a dog that digs gets Archaeologist or Landscape Gardener.
+- **Thirty-five new illustrations**, one per job, in the same flat
+  heavy-outline style: uniform, headgear and prop on the dog, and a faint
+  scene behind it — water, a skyline, rails, mountains, disco beams, shelves.
+
+### Notes
+
+- Every job still has exactly three required traits and a required set that
+  no other job shares, which is what keeps all fifty individually reachable.
+  There is a test for it.
+
 ## [2.2.0] — 2026-12-04
 
 ### Added

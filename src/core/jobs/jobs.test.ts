@@ -100,8 +100,8 @@ describe('breed affinities', () => {
 })
 
 describe('job catalogue', () => {
-  it('ships fifteen well-formed jobs', () => {
-    expect(JOBS.length).toBe(15)
+  it('ships fifty well-formed jobs', () => {
+    expect(JOBS.length).toBe(50)
     expect(new Set(JOBS.map((j) => j.id)).size).toBe(JOBS.length)
     for (const job of JOBS) {
       expect(job.id).toMatch(/^[a-z0-9-]+$/)
@@ -111,7 +111,8 @@ describe('job catalogue', () => {
       expect(job.why.length, job.id).toBeGreaterThan(120)
       expect(job.dayInTheLife.length, job.id).toBeGreaterThan(120)
       expect(job.requiredTraits.length, job.id).toBeGreaterThanOrEqual(3)
-      for (const id of [...job.requiredTraits, ...job.bonusTraits]) {
+        expect(job.requiredTraits.length, job.id).toBe(3)
+    for (const id of [...job.requiredTraits, ...job.bonusTraits]) {
         expect(TRAIT_IDS.has(id), `${job.id}: ${id}`).toBe(true)
       }
     }
